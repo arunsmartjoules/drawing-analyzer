@@ -1,5 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import * as XLSX from "xlsx";
+// Polyfill for DOMMatrix which is missing in Node.js environment but required by pdf-parse dependencies
+if (typeof global.DOMMatrix === "undefined") {
+  (global as any).DOMMatrix = class DOMMatrix {
+    constructor() {
+      // Minimal implementation
+    }
+  };
+}
+
 const pdfParse = require("pdf-parse");
 import OpenAI from "openai";
 import { analyzeDXF } from "../../utils/dxf-analyzer";
